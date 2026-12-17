@@ -1,0 +1,14 @@
+# Local development config for `supabase start`. See https://supabase.com/docs/guides/local-development
+project_id = "cadence"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+major_version = 17
+
+[functions.revenuecat-webhook]
+# RevenueCat calls this function, not a signed-in user, so there is no Supabase JWT.
+# The handler checks RevenueCat's Authorization header (and, if set, its signature) instead.
+verify_jwt = false
